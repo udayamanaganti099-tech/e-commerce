@@ -1,8 +1,5 @@
-.git
-.gitignore
-.mvn/wrapper/maven-wrapper.jar
 target/
-*.md
-frontend/
+.git/
 frontend-static/
-node_modules/
+frontend/
+*.md
