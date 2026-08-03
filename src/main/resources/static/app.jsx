@@ -1,8 +1,14 @@
 const { useState, useEffect, createContext, useContext } = React;
 
-// --- API & JWT HELPERS ---
+// ─── API BASE URL ──────────────────────────────────────────────────────────
+// When deployed: set window.BACKEND_URL = 'https://your-app.onrender.com'
+// in a <script> tag in index.html BEFORE this script loads.
+// Locally: falls back to same origin (Spring Boot serves everything on :8080)
+const API_BASE = (window.BACKEND_URL || '').replace(/\/$/, '');
+
+// ─── AUTH & FETCH HELPERS ──────────────────────────────────────────────────
 const getToken = () => localStorage.getItem('jwt_token');
-const getUser = () => localStorage.getItem('jwt_user');
+const getUser  = () => localStorage.getItem('jwt_user');
 
 const setAuthToken = (token, username) => {
     localStorage.setItem('jwt_token', token);
@@ -14,14 +20,12 @@ const clearAuthToken = () => {
     localStorage.removeItem('jwt_user');
 };
 
-async function fetchWithAuth(url, options = {}) {
+async function fetchWithAuth(path, options = {}) {
     const token = getToken();
-    const headers = options.headers || {};
-    if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-    }
+    const headers = { ...(options.headers || {}) };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
     options.headers = headers;
-    return fetch(url, options);
+    return fetch(`${API_BASE}${path}`, options);
 }
 
 // --- CONTEXTS ---
@@ -33,7 +37,7 @@ function AuthProvider({ children }) {
     const [token, setToken] = useState(getToken());
 
     const login = async (username, password) => {
-        const res = await fetch('/api/auth/login', {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, password })
@@ -47,7 +51,7 @@ function AuthProvider({ children }) {
     };
 
     const register = async (username, email, password) => {
-        const res = await fetch('/api/auth/register', {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, email, password })
@@ -502,8 +506,8 @@ function App() {
     };
 
     useEffect(() => {
-        fetch('/category').then(res => res.json()).then(setCategories).catch(console.error);
-        fetch('/products').then(res => res.json()).then(setProducts).catch(console.error);
+        fetch(`${API_BASE}/category`).then(res => res.json()).then(setCategories).catch(console.error);
+        fetch(`${API_BASE}/products`).then(res => res.json()).then(setProducts).catch(console.error);
     }, []);
 
     const filteredProducts = selectedCategory
