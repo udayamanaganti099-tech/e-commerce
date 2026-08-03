@@ -248,7 +248,7 @@ function CartDrawer({ isOpen, onClose, onNotify }) {
     };
 
     return (
-        <div className="modal">
+        <div className="modal show">
             <div className="modal-content">
                 <button className="close-btn" onClick={onClose}>&times;</button>
                 <h2>Your Shopping Cart</h2>
@@ -320,7 +320,7 @@ function AuthModal({ isOpen, onClose, onNotify }) {
     };
 
     return (
-        <div className="modal">
+        <div className="modal show">
             <div className="modal-content auth-modal-content">
                 <button className="close-btn" onClick={onClose}>&times;</button>
                 <div className="auth-tabs">
@@ -427,7 +427,7 @@ function OrderHistoryModal({ isOpen, onClose }) {
     if (!isOpen) return null;
 
     return (
-        <div className="modal">
+        <div className="modal show">
             <div className="modal-content">
                 <button className="close-btn" onClick={onClose}>&times;</button>
                 <h2>My Order History</h2>
@@ -470,7 +470,7 @@ function NotificationToast({ notification }) {
     };
 
     return (
-        <div className="notification" style={style}>
+        <div className="notification show" style={style}>
             {notification.message}
         </div>
     );
