@@ -7,6 +7,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -19,11 +20,19 @@ public class CorsConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // Split comma-separated origins/patterns from env variable
-        List<String> originPatterns = List.of(allowedOriginsRaw.split(","));
+        List<String> originPatterns = new ArrayList<>();
+        if (allowedOriginsRaw != null && !allowedOriginsRaw.trim().isEmpty()) {
+            for (String pattern : allowedOriginsRaw.split(",")) {
+                originPatterns.add(pattern.trim());
+            }
+        }
         
-        // setAllowedOriginPatterns supports '*' and wildcards even when allowCredentials is true
-        config.setAllowedOriginPatterns(originPatterns);
+        // Ensure default patterns match Vercel preview & production URLs + local dev
+        if (originPatterns.contains("*") || originPatterns.isEmpty()) {
+            config.setAllowedOriginPatterns(List.of("*", "https://*.vercel.app", "http://localhost:*"));
+        } else {
+            config.setAllowedOriginPatterns(originPatterns);
+        }
 
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
