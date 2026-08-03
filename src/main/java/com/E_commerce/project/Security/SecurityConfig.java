@@ -45,7 +45,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/", "/index.html", "/index.css", "/app.js", "/app.jsx", "/favicon.ico").permitAll()
-                .requestMatchers(HttpMethod.GET, "/products/**", "/category/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/products", "/products/**", "/category", "/category/**").permitAll()
                 .anyRequest().authenticated()
             );
 
