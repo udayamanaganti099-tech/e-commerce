@@ -7,11 +7,13 @@ import com.E_commerce.project.Entity.User;
 import com.E_commerce.project.Repository.CartItemsRepo;
 import com.E_commerce.project.Repository.CartRepo;
 import com.E_commerce.project.Repository.ProductRepo;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class CartService {
 
     private final ProductRepo productrepo;

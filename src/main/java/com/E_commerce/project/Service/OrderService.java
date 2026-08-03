@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Transactional
 public class OrderService {
 
     private final CartRepo cartRepo;
@@ -55,7 +56,6 @@ public class OrderService {
         return savedOrder;
     }
 
-    @Transactional
     public List<Order> getOrdersForUser(User user) {
         return orderRepo.findByUserId(user.getId());
     }
